@@ -453,11 +453,12 @@ def s45a(c):
             p.location = cl.location + d * 0.9 * ease_out(t)
             s = (1 - t) * (1.0 if f >= f_v + 4 else 0.0)
             p.scale = (s, s, s)
-        bpos = cam_pos + fwd * 1.1 + upv * 0.33
+        bpos = cam_pos + fwd * 1.9 + upv * 0.62
         banner.location = bpos
-        banner.rotation_euler = (0, 0, math.atan2(fwd.y, fwd.x) + math.pi / 2)
+        banner.rotation_euler = (math.radians(-8), 0, math.atan2(fwd.y, fwd.x) - math.pi / 2)
         u = ease_out(prog(f, f_v - 2, f_v + 8))
-        banner.scale = (max(0.001, u), 1, 1 if f >= f_v - 2 else 0)
+        k = 0.75 if f >= f_v - 2 else 0.0
+        banner.scale = (max(0.001, u) * k, k, k)
         conf.center = bpos
         conf.set(f, f_v + 4)
         rig.pulse(f, [(f_v, "gold")])
