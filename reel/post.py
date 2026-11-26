@@ -44,9 +44,14 @@ def font(kind, size):
 def runs(text):
     out = []
     for ch in text:
-        key = "bn" if 0x0980 <= ord(ch) <= 0x09FF or ch in "‌‍" else "la"
+        if 0x0980 <= ord(ch) <= 0x09FF or ch in "\u200c\u200d":
+            key = "bn"
+        elif ord(ch) in _LA_CMAP:
+            key = "la"
+        else:
+            key = "sym"
         if ch == " " and out:
-            key = out[-1][0]
+            key = out[-1][0] if out[-1][0] != "sym" else "la"
         if out and out[-1][0] == key:
             out[-1][1] += ch
         else:
