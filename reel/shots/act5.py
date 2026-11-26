@@ -205,8 +205,10 @@ def s53a(c):
         xy, zz = sq_land(f, c.f0 + 5, 0.3, 8)
         gift.scale = (gs * xy, gs * xy, gs * zz)
         lt = prog(f, f_pr - 2, f_pr + 10)
-        lid.location = (0.25 * ease_out(lt), -0.1 * lt, 0.42 + 0.9 * math.sin(math.pi * min(lt, 0.5)) + (-0.5 * lt if lt > 0.5 else 0))
-        lid.rotation_euler = (math.radians(-60 * lt), math.radians(140 * lt), 0)
+        lt2 = ease_in(prog(f, f_pr - 2, f_pr + 12))
+        lid.location = (1.6 * lt2, -0.2 * lt2, 0.42 + 1.5 * lt2)
+        lid.rotation_euler = (math.radians(-90 * lt2), math.radians(220 * lt2), 0)
+        lid.scale = (1, 1, 1) if lt2 < 0.98 else (0, 0, 0)
         mt = ease_out(prog(f, f_pr, f_pr + 16))
         medal.location = (0, -0.05, mix(0.25, 0.95, mt) + 0.03 * math.sin(f * 0.15))
         ms = mt
