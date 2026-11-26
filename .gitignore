@@ -4,3 +4,6 @@ renders/
 *.mp4
 *.blend1
 *.blend2
+reel/cache/
+__pycache__/
+*.pyc
