@@ -4,3 +4,7 @@ renders/
 *.mp4
 *.blend1
 *.blend2
+
+# voiceover audio (binary; keep local)
+sugar-reel/audio/*.mp3
+sugar-reel/audio/*.raw
