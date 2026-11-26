@@ -278,6 +278,8 @@ def s53b(c):
 def s53c(c):
     stage.world("#141C42", 0.45)
     sets.studio(spot_col="#3A4FA0", spot_pos=(0, 3, 1.0), spot_size=3.0)
+    for nm in ("cyc", "cyc_spot"):
+        bpy.data.objects[nm].location.y += 6.0
     L = 7.0
     box("runway", (0.9, L, 0.06), mat("Runway", "#2A3670", 0.5), loc=(0, L / 2 - 0.5, 0.03), bevel=0.02, outline=0.006)
     for s in (-1, 1):
@@ -306,19 +308,20 @@ def s53c(c):
         pts.append((0, y, 0.28 + 0.16 * math.sin(y * 4.5) + 0.1 * math.sin(y * 9.3)))
     tube_path("ghost", pts, r=0.018, material=mat("Ghost", "#E8436F", 0.3, alpha=0.3, emit="#E8436F", strength=0.5),
               outline=0, res=2)
-    bt = props.Battery("rbatt", loc=(0, 5.9, 0.6), scale=0.6)
+    bt = props.Battery("rbatt", loc=(0, 5.7, 0.75), scale=1.0)
     bt.track(c.baker)
-    c.rig("L7", (0, 2.5, 0.6), (0, -1.5, 0.8), rim="#FFD23F", scale=1.4)
+    rg = c.rig("L7", (0, 2.5, 0.6), (0, -1.5, 0.8), rim="#FFD23F", scale=1.6)
+    rg.bg.inputs[1].default_value = 0.8
     cam = c.camera(28, 5.6)
 
     def upd(f):
         t = prog(f, c.f0 + 2, c.f1 - 8)
         line_p.scale = (1, max(0.001, 5.9 * ease_in_out(t)), 1)
-        y = mix(-1.3, 4.2, ease_in_out(prog(f, c.f0, c.f1)))
-        cam.set((-1.15, y, 1.2), (0.1, y + 2.2, 0.5), lens=28, fstop=5.6)
-        bt.set(f, 4.0 * appear(f, c.f1 - 20, 8) + 0.001)
-        s = appear(f, c.f1 - 22, 8)
-        bt.root.scale = (0.6 * s, 0.6 * s, 0.6 * s)
+        y = mix(-1.3, 3.0, ease_in_out(prog(f, c.f0, c.f1)))
+        cam.set((-1.0, y, 1.15), (0.1, min(y + 2.2, 5.6), 0.55), lens=28, fstop=5.6)
+        bt.set(f, 4.0 * appear(f, c.f1 - 24, 8) + 0.001)
+        s = appear(f, c.f1 - 26, 8)
+        bt.root.scale = (s, s, s)
     c.on(upd)
 
 
