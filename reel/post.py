@@ -119,24 +119,36 @@ def pop_scale(f, start, dur=8):
 
 
 def subtitle_chunks():
+    """2-3 word chunks; break at punctuation first, merge tiny clauses, balance long ones."""
     chunks = []
     for sid, sc in T.SCENES.items():
-        words = sc["words"]
-        cur = []
-        for i, (w, f) in enumerate(words):
+        clauses, cur = [], []
+        for w, f in sc["words"]:
             cur.append((w, f))
-            end_punct = w[-1] in ",।?!:"
-            if len(cur) >= 3 or (end_punct and len(cur) >= 2) or (end_punct and i == len(words) - 1):
-                chunks.append((sid, cur))
-                cur = []
-            elif len(cur) == 2 and i + 1 < len(words) and words[i + 1][0][-1] in ",।?!:" and len(words[i + 1][0]) > 5:
-                chunks.append((sid, cur))
+            if w.rstrip('"')[-1:] in ",।?!:":
+                clauses.append(cur)
                 cur = []
         if cur:
-            if chunks and chunks[-1][0] == sid and len(cur) == 1 and len(chunks[-1][1]) < 3:
-                chunks[-1] = (sid, chunks[-1][1] + cur)
+            clauses.append(cur)
+        merged = []
+        for cl in clauses:
+            if merged and len(merged[-1]) + len(cl) <= 3:
+                merged[-1] = merged[-1] + cl
             else:
-                chunks.append((sid, cur))
+                merged.append(cl)
+        for cl in merged:
+            n = len(cl)
+            if n <= 3:
+                chunks.append((sid, cl))
+                continue
+            k = -(-n // 3)
+            sizes = [n // k + (1 if i < n % k else 0) for i in range(k)]
+            parts, at = [], 0
+            for sz in sizes:
+                parts.append(cl[at:at + sz])
+                at += sz
+            for p_ in parts:
+                chunks.append((sid, p_))
     out = []
     for i, (sid, ws) in enumerate(chunks):
         start = ws[0][1] - 1
