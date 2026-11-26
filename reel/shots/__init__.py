@@ -2,7 +2,7 @@
 
 import importlib
 
-MODULES = ["act1", "act2", "act3", "act4", "act5", "act6", "act7"]
+MODULES = ["act1", "act2", "act3", "act4", "act5", "act6", "act7", "act7b", "act8"]
 
 
 def all_shots():

@@ -257,7 +257,7 @@ def bathroom():
     dial = empty("sc_dial", (0, -0.2, 0.085), parent=sc, rot=(-15, 0, 0))
     cyl("sc_dface", 0.11, 0.01, mat("DialFace", "#FFFFFF", 0.3), parent=dial, outline=0.004, seg=48)
     torus("sc_drim", 0.11, 0.012, chrome, parent=dial, outline=0.003, seg=48)
-    for i, (a0, a1, c) in enumerate(((200, 260, "#3DBE6B"), (260, 300, "#FFD23F"), (300, 340, "#E23B3B"))):
+    for i, (a0, a1, c) in enumerate(((110, 160, "#3DBE6B"), (75, 110, "#FFD23F"), (25, 75, "#E23B3B"))):
         torus("sc_zone%d" % i, 0.085, 0.012, mat("Zone_" + c, c, 0.4, emit=c, strength=0.3), parent=dial,
               arc=(a0, a1), loc=(0, 0, 0.006), outline=0, scale=(1, 1, 0.3))
     needle = empty("sc_needle", (0, 0, 0.012), parent=dial)

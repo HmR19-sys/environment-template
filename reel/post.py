@@ -28,7 +28,7 @@ try:
     _LA_CMAP = set(_TT(FONT_LA).getBestCmap())
 except Exception:  # pragma: no cover
     _LA_CMAP = set(range(32, 127))
-AUDIO = os.environ.get("VO", "/root/.claude/uploads/70963e05-c624-5d61-afc5-83a54ca44cc2/d160ec8d-sugar.mp3")
+AUDIO = os.environ.get("VO", "/root/.claude/uploads/70963e05-c624-5d61-afc5-83a54ca44cc2/ddd80806-lv_0_20261126221952.mp3")
 _FONTS = {}
 
 
